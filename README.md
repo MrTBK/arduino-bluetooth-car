@@ -1,54 +1,42 @@
-# Arduino Bluetooth-Controlled Car
+# Arduino Bluetooth car
 
-This repository provides all the required materials and instructions to build your very own **Arduino Bluetooth car**.
+Bluetooth-controlled 4-motor robot car built on Arduino Uno with an L298N motor driver and an HC-05 Bluetooth module.
 
-## Required Components
+## Required hardware
 
-Here is the list of components you'll need for this project:
+- Arduino Uno
+- L298N motor driver
+- 4 DC motors with chassis and wheels
+- HC-05 Bluetooth module
+- Battery power supply (12V to motor driver, shared ground with Arduino)
 
-- **Arduino Uno**
-- **Motor Driver**
-- **4 DC Motors**
-- **Bluetooth HC-05**
-- **Car Chassis and Tyres**
+## Pinout
 
-## Wiring Diagram
+| Component | Signal | Arduino pin |
+|---|---|---|
+| HC-05 Bluetooth | TX | 0 (RX) |
+| HC-05 Bluetooth | RX | 1 (TX) |
+| HC-05 Bluetooth | VCC / GND | 3.3V / GND |
+| L298N driver | ENA_m1 | 6 |
+| L298N driver | ENB_m1 | 9 |
+| L298N driver | IN_11 | 11 |
+| L298N driver | IN_12 | 10 |
+| L298N driver | IN_13 | 3 |
+| L298N driver | IN_14 | 5 |
 
-The wiring diagram for this project is detailed as follows:
+## Serial commands
 
-### Bluetooth to Arduino:
+`bluetooth.ino` reads single-character commands at 9600 baud (compatible with Android Bluetooth RC Controller apps):
 
-- TX to RX
-- RX to TX
-- Ground to Ground
-- 3.3V to 3.3V
+| Command | Action |
+|---|---|
+| `F`, `B`, `L`, `R` | Move forward, backward, turn left, turn right |
+| `I`, `G`, `J`, `H` | Diagonal forward-right, forward-left, back-right, back-left |
+| `0` to `9` | Set PWM motor speed from 100 to 235 (step 15) |
+| `q` | Set maximum PWM speed (255) |
 
-### Motor Driver to Arduino:
-- Pin ENA to Pin 6
-- Pin ENB to Pin 9
-- Pin IN_1 to Pin 11
-- Pin IN_2 to Pin 10
-- Pin IN_3 to Pin 3
-- Pin IN_4 to Pin 5
-- 12V to Battery
-- Ground to Battery Ground
+## Upload and run
 
-## Usage Instructions
-
-Here's how you can get the Arduino Bluetooth Car up and running:
-
-1. Clone this repository to your local machine.
-2. Open the `bluetooth.ino` file in the Arduino IDE. If you don't have Arduino IDE installed, you can download it from [here](https://www.arduino.cc/en/software).
-3. Upload the code to your **Arduino Uno** board. Make sure the board is connected to your computer via a USB cable.
-4. Once uploaded, disconnect the Arduino Uno from the computer and connect it to the battery.
-5. Install the **Bluetooth RC Controller** app on your smartphone.
-6. Pair your smartphone with the **Bluetooth HC-05** module via the Bluetooth settings of your phone.
-7. Open the **Bluetooth RC Controller** app and start controlling your Arduino Bluetooth Car.
-
-## App for Control
-
-For controlling the car, you can use the **Bluetooth RC Controller** you can download it from [here](https://bluetooth-rc-car.fr.softonic.com/android).
-
----
-
-Enjoy building and controlling your very own Arduino Bluetooth car! Let me know if you need further assistance or modifications.
+1. Disconnect the HC-05 RX/TX pins before flashing so USB serial upload is not blocked.
+2. Open `bluetooth.ino` in the Arduino IDE and upload it to the Arduino Uno.
+3. Reconnect the HC-05 module, power the board from the battery, pair with the HC-05 on your phone, and send commands from Bluetooth RC Controller.
